@@ -550,6 +550,10 @@ class AnalyticsEngine:
         insights["summary"] = " | ".join(summary_parts)
         
         return insights
+    
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
 
 # ==================== AUTH ENDPOINTS ====================
 @app.post("/register", response_model=Token)
